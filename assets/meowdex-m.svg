@@ -1,0 +1,24 @@
+<svg width="100" height="86" viewBox="0 0 100 86" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="mGrad" x1="50" y1="4" x2="50" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFC68A"/>
+      <stop offset=".55" stop-color="#FF8A2A"/>
+      <stop offset="1" stop-color="#FF6B14"/>
+    </linearGradient>
+  </defs>
+
+  <!-- M shape with cat-ear peaks. Single stroked path so it stays
+       crisp at all sizes. The pointed ear tips come from L-joins
+       at the peaks; legs end with rounded caps. -->
+  <path
+    d="M 18 78 L 18 26 L 30 4 L 50 44 L 70 4 L 82 26 L 82 78"
+    stroke="url(#mGrad)"
+    stroke-width="11"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Eyes -->
+  <circle cx="40" cy="60" r="4" fill="url(#mGrad)"/>
+  <circle cx="60" cy="60" r="4" fill="url(#mGrad)"/>
+</svg>
