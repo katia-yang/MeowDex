@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MeowDex · 发现</title>
+    <meta
+      name="description"
+      content="MeowDex 发现页 — 实时市场信号聚合，AI 影响分，一键交易。"
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/meowdex-cat-head.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="redesign-body web-product-body">
+    <canvas id="signal-canvas" aria-hidden="true"></canvas>
+
+    <div class="redesign-shell web-product-shell">
+      <aside class="redesign-sidebar web-product-sidebar" aria-label="产品导航">
+        <a class="redesign-brand" href="./index.html" aria-label="返回 MeowDex 主页">
+          <span class="wordmark">MeowDex</span>
+        </a>
+
+        <nav class="redesign-nav" aria-label="主导航">
+          <a class="active" href="#discover"><span class="icon-dot compass"></span>发现</a>
+          <a href="#assets"><span class="icon-dot wallet"></span>资产</a>
+          <a href="#cat"><span class="icon-dot cat"></span>猫窝</a>
+          <a href="#preferences"><span class="icon-dot gear"></span>偏好设置</a>
+        </nav>
+
+        <div class="redesign-download">
+          <div class="phone-glyph" aria-hidden="true"></div>
+          <div>
+            <span>下载移动端</span>
+            <strong>同步观察列表、提醒和 AI 笔记。</strong>
+          </div>
+        </div>
+
+        <button class="redesign-login" type="button">立即登录</button>
+
+        <div class="side-social" aria-label="社交链接">
+          <span>X</span>
+          <span>Discord</span>
+          <span>Telegram</span>
+        </div>
+      </aside>
+
+      <main class="redesign-main web-product-main" id="discover">
+        <header class="redesign-topbar web-product-topbar">
+          <div>
+            <p class="eyebrow">DISCOVER</p>
+            <h1>发现</h1>
+          </div>
+          <div class="redesign-filter" aria-label="市场筛选">
+            <button class="active" type="button" data-filter="全部">全部</button>
+            <button type="button" data-filter="科技">科技</button>
+            <button type="button" data-filter="股票市场">股票市场</button>
+            <button type="button" data-filter="Crypto">Crypto</button>
+            <button type="button" data-filter="监管">监管</button>
+            <button type="button" data-filter="宏观">宏观</button>
+          </div>
+        </header>
+
+        <section class="web-feed" id="assets" aria-label="发现 Feed">
+          <div class="feed-controls" aria-label="Feed 控制">
+            <div class="time-window" role="group" aria-label="时间窗">
+              <button type="button" data-window="1h">1 时</button>
+              <button type="button" data-window="4h" class="active">4 时</button>
+              <button type="button" data-window="12h">12 时</button>
+              <button type="button" data-window="24h">24 时</button>
+            </div>
+            <div class="refresh-bar">
+              <span class="refresh-status">
+                <span class="refresh-dot" aria-hidden="true"></span>
+                <span id="last-update-label">刚刚更新</span>
+                <small>· 每 5 分钟自动拉取</small>
+              </span>
+              <button type="button" class="refresh-btn" id="refresh-btn" aria-label="手动刷新">
+                <span class="refresh-icon" aria-hidden="true"></span>
+                刷新
+              </button>
+            </div>
+          </div>
+
+          <div class="top-opps" aria-label="最值得交易">
+            <div class="top-opps-header">
+              <span class="top-opps-label">💎 最值得交易 · TOP OPPORTUNITIES</span>
+              <span class="top-opps-meta">根据影响分 + KOL 热度自动筛选最强信号</span>
+            </div>
+            <div class="top-opps-grid" id="top-opps-grid">
+              <!-- populated by script.js -->
+            </div>
+          </div>
+
+          <div id="news-feed-container" class="feed-list" aria-live="polite">
+            <!-- populated by script.js -->
+          </div>
+        </section>
+      </main>
+
+      <aside class="redesign-agent web-product-agent" id="cat" aria-label="AI 喵 助手">
+        <div class="agent-hero web-cat-hero">
+          <img src="./assets/meowdex-cat-head.svg" alt="AI 喵" />
+          <div>
+            <span>AI 喵</span>
+            <small>正在分析市场</small>
+          </div>
+        </div>
+
+        <div class="cat-message">
+          喵，我把今天的热点整理好了。当前最值得跟踪的是 AI 基建的二阶机会，以及 BTC funding 重置之后的确认型信号。
+        </div>
+
+        <div class="hot-questions">
+          <button type="button">
+            <span>最热</span>
+            今天市场发生了什么？
+          </button>
+          <button type="button">
+            <span>机会</span>
+            哪些叙事正在加速？
+          </button>
+          <button type="button">
+            <span>风险</span>
+            这个信号的无效点在哪？
+          </button>
+        </div>
+
+        <label class="chat-box" for="cat-input">
+          <input id="cat-input" type="text" placeholder="问我任何加密交易问题…" />
+          <button type="button">提问</button>
+        </label>
+
+        <div class="agent-context">
+          <div>
+            <span>信号</span>
+            <strong>AI 基建轮动</strong>
+          </div>
+          <div>
+            <span>把握度</span>
+            <strong>等待放量确认</strong>
+          </div>
+          <div>
+            <span>执行</span>
+            <strong>先建观察列表</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <script src="./script.js?v=stock-market-tab"></script>
+  </body>
+</html>

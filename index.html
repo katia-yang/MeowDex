@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MeowDex — AI-Native Trading Terminal</title>
+    <meta
+      name="description"
+      content="MeowDex turns market noise into trade signals. You just decide when to execute."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/meowdex-cat-head.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="v3">
+    <canvas id="signal-canvas" aria-hidden="true"></canvas>
+
+    <header class="nav">
+      <a class="nav-brand" href="#top" aria-label="MeowDex">
+        <span class="wordmark">MeowDex</span>
+      </a>
+      <nav class="nav-center" aria-label="Primary">
+        <a href="./mydex-redesign.html">Discover</a>
+        <a href="#features">Product</a>
+        <a href="#finale">Launch</a>
+      </nav>
+      <a class="nav-cta" href="./mydex-redesign.html">
+        Launch <span aria-hidden="true">→</span>
+      </a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-stage" aria-hidden="true">
+          <div class="hero-aura"></div>
+
+          <svg class="hero-rings" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <!-- Primary sweep: bright orange → deep black, fading both ends -->
+              <linearGradient id="ringSweepA" gradientUnits="userSpaceOnUse" x1="200" y1="12" x2="200" y2="388">
+                <stop offset="0" stop-color="#FFE4B0" stop-opacity="0"/>
+                <stop offset="0.08" stop-color="#FFC788" stop-opacity="0.95"/>
+                <stop offset="0.28" stop-color="#FF8A2A" stop-opacity="1"/>
+                <stop offset="0.5" stop-color="#B8743E" stop-opacity="0.55"/>
+                <stop offset="0.72" stop-color="#3A1A06" stop-opacity="0.22"/>
+                <stop offset="1" stop-color="#0D0B0A" stop-opacity="0"/>
+              </linearGradient>
+
+              <!-- Secondary, softer counter sweep -->
+              <linearGradient id="ringSweepB" gradientUnits="userSpaceOnUse" x1="40" y1="200" x2="360" y2="200">
+                <stop offset="0" stop-color="#FFB266" stop-opacity="0"/>
+                <stop offset="0.25" stop-color="#FF9A3C" stop-opacity="0.7"/>
+                <stop offset="0.5" stop-color="#FF7A1C" stop-opacity="0.85"/>
+                <stop offset="0.75" stop-color="#7A3A0E" stop-opacity="0.32"/>
+                <stop offset="1" stop-color="#0D0B0A" stop-opacity="0"/>
+              </linearGradient>
+
+              <!-- Inner soft amber for the faint inner-most ring -->
+              <linearGradient id="ringSweepC" gradientUnits="userSpaceOnUse" x1="200" y1="50" x2="200" y2="350">
+                <stop offset="0" stop-color="#FF8A2A" stop-opacity="0.55"/>
+                <stop offset="0.5" stop-color="#FF8A2A" stop-opacity="0.1"/>
+                <stop offset="1" stop-color="#FF8A2A" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Outermost: thin primary ring, rotates slowly -->
+            <g class="ring-rot-a">
+              <circle cx="200" cy="200" r="190" fill="none"
+                stroke="url(#ringSweepA)" stroke-width="1.4"/>
+            </g>
+
+            <!-- Inner: thinner counter-rotating ring -->
+            <g class="ring-rot-b">
+              <circle cx="200" cy="200" r="182" fill="none"
+                stroke="url(#ringSweepB)" stroke-width="0.9" opacity="0.85"/>
+            </g>
+
+            <!-- Dotted accent ring, slow drift -->
+            <g class="ring-rot-c">
+              <circle cx="200" cy="200" r="176" fill="none"
+                stroke="url(#ringSweepC)" stroke-width="0.7"
+                stroke-dasharray="0.6 7" stroke-linecap="round"/>
+            </g>
+
+            <!-- Tiny luminous dots along orbit -->
+            <g class="ring-rot-a">
+              <circle cx="200" cy="10" r="2.4" fill="#FFE4B0"/>
+              <circle cx="200" cy="10" r="5" fill="#FFE4B0" opacity="0.28"/>
+            </g>
+            <g class="ring-rot-b">
+              <circle cx="390" cy="200" r="1.8" fill="#FF9A3C"/>
+            </g>
+          </svg>
+
+          <img class="hero-cat" src="./assets/cat-hero.png"
+            alt="MeowDex"
+            onerror="this.style.opacity='0';"/>
+        </div>
+
+        <p class="kicker">AI-NATIVE TRADING TERMINAL</p>
+        <h1 class="hero-title">
+          Trade the <em>signal</em>.
+        </h1>
+        <p class="hero-sub">
+          AI turns market noise into trade signals. You just decide when to execute.
+        </p>
+        <div class="hero-cta">
+          <a class="btn-primary" href="./mydex-redesign.html">
+            Open Discover <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn-ghost" href="#features">How it works</a>
+        </div>
+
+        <div class="hero-trust" aria-label="Coverage">
+          <div><strong>84+</strong><span>Live media sources</span></div>
+          <div><strong>KOL</strong><span>X intel tracking</span></div>
+          <div><strong>0–100</strong><span>AI impact score</span></div>
+          <div><strong>1-click</strong><span>Signal to trade</span></div>
+        </div>
+      </section>
+
+      <section class="features" id="features">
+        <p class="kicker">HOW IT WORKS</p>
+        <h2 class="section-title">Three steps from market noise to one trade.</h2>
+
+        <div class="feat-grid">
+          <article class="feat">
+            <div class="feat-num">01</div>
+            <h3>Aggregate</h3>
+            <p>Cross-outlet aggregation from 84+ sources and live KOL conversation. The whole market on one screen.</p>
+          </article>
+          <article class="feat">
+            <div class="feat-num">02</div>
+            <h3>Score</h3>
+            <p>Every story gets an AI impact score from 0 to 100 and a long, short or neutral signal.</p>
+          </article>
+          <article class="feat">
+            <div class="feat-num">03</div>
+            <h3>Execute</h3>
+            <p>Top Opportunities surfaces the strongest signals. One tap into Hyperliquid or your terminal.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="finale" id="finale">
+        <h2 class="finale-title">Ready to<br/>trade the signal?</h2>
+        <a class="btn-primary btn-xl" href="./mydex-redesign.html">
+          Launch MeowDex <span aria-hidden="true">→</span>
+        </a>
+        <p class="finale-meta">Real-time market intelligence · AI-scored signals</p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>© MeowDex</span>
+      <span class="foot-mid">AI-native trading terminal</span>
+      <a href="./mydex-redesign.html">Open Discover</a>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
